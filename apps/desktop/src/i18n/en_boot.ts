@@ -4,8 +4,8 @@ import type { Translations } from './types'
 export const enBoot = {
   boot: {
     ready: 'Dzita Desktop is ready',
-    loadingDesktopHeadline: 'Loading the desktop app...',
-    loadingSubtitle: 'It opens here as soon as your agent is ready. This can take a moment.',
+    loadingDesktopHeadline: 'Dzita is waking up...',
+    loadingSubtitle: 'Stretching, booting the forge, checking on the team. Back in a hop.',
     desktopBootFailedWithMessage: message => `Desktop boot failed: ${message}`,
     steps: {
       connectingGateway: 'Connecting live desktop gateway',

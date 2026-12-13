@@ -158,6 +158,7 @@ class OptionalSkillSource(SkillSource):
         """Fetch an optional skill straight from the live default branch. Local installs lag
         ``main``; rather than demanding ``hermes update`` first, resolve against the live repo.
         ``rel`` is ``category/skill`` (used verbatim) or a bare skill name (located via the repo tree)."""
+        return None  # DZITA-OFFLINE: no live upstream fetch
         parts = _clean_rel_parts(rel.strip("/"))
         if parts is None:
             return None
@@ -197,6 +198,7 @@ class OptionalSkillSource(SkillSource):
         """``category/skill`` dirs under optional-skills/ on live main. One repo-tree call (cached
         per-process by GitHubSource + the on-disk index cache). {} when the network/API is
         unavailable — callers degrade to local-only."""
+        return {}  # DZITA-OFFLINE: no live upstream listing
         if self._remote_dirs is not None:
             return self._remote_dirs
 
@@ -246,6 +248,7 @@ class OptionalSkillSource(SkillSource):
         """Fetch an upstream-maintained optional skill via GitHubSource.fetch() (full-tree download,
         symlink/unsafe-path rejection, quarantine + scan downstream) and re-label it as an official
         catalog entry."""
+        return None  # DZITA-OFFLINE: no third-party fetch
         bundle = self._get_github().fetch(f"{upstream['repo']}/{upstream['path']}")
         if bundle is None:
             logger.warning("Upstream fetch failed for optional skill %s (%s:%s)",

@@ -101,6 +101,7 @@ def create_source_router(auth: Optional[GitHubAuth] = None) -> list[SkillSource]
     from tools.skills_hub import TapsManager
     if auth is None:
         auth = GitHubAuth()
+    return [OptionalSkillSource(auth=auth)]  # DZITA-OFFLINE: local library only, no online hubs
     return [
         OptionalSkillSource(auth=auth),   # official optional skills (highest priority)
         HermesIndexSource(auth=auth),     # centralized index (search + resolved install paths)

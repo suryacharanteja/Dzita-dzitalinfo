@@ -240,6 +240,11 @@ export function parseCatalog(kind: CatalogKind, data: unknown): CatalogEntry[] {
 }
 
 export async function fetchCatalog(kind: CatalogKind): Promise<CatalogEntry[]> {
+  // DZITA-OFFLINE: catalog = local library (served as optional skills by the backend)
+  if (!(globalThis as { __dzitaAllowUpdates?: boolean }).__dzitaAllowUpdates) {
+    return []
+  }
+
   // Bound inactivity, not total transfer time: a large skills snapshot can
   // take minutes on a healthy slow connection. Headers and each body chunk
   // get the same deadline; an actually stalled download still terminates.
